@@ -15,58 +15,50 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Co-Founder</h4>
-                <h5>CallHQ.ai</h5>
+                <h4>SDE 1</h4>
+                <h5>Geneza Solutions Pvt. Ltd · Remote</h5>
               </div>
               <h3>NOW</h3>
             </div>
             <p>
-              Building CallHQ.ai, a voice AI platform for
-              automating customer calls, support, and conversions.
+              Contributing to Autographa, a cross-platform Bible translation app
+              supporting Web, Electron, and PWA. Built panel-based synchronized
+              workspace and advanced editor using React, TypeScript, Zustand,
+              and React Query. Implemented offline-first data handling with
+              Drizzle ORM + SQLite, cloud sync, audio recording via Tone.js, and
+              multi-language support across EN, ES, FR, HI, and PT.
             </p>
           </div>
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Adobe</h4>
-                <h5>6+ years · Noida</h5>
+                <h4>ASE</h4>
+                <h5>GlobalLogic — Hitachi Group Company · Noida</h5>
               </div>
-              <h3>2017–24</h3>
+              <h3>2022–24</h3>
             </div>
             <p>
-              Senior Lead Software Engineer (Feb 2024 – May 2024). Lead Software
-              Engineer (Feb 2021 – Feb 2024). Software Engineer II (Dec 2017 –
-              Feb 2021): internationalization, globalization, and localization for
-              Adobe Technical Communication Suite; functional and linguistic testing
-              strategy; in-house tooling; collaboration with product and engineering
-              for high-quality localized releases.
+              Oct 2022 – Sept 2024. Developed proof of concepts integrating
+              complex APIs with ReactJS and Next.js. Built frontend for an Admin
+              Dashboard focused on usability and task management. Worked with
+              React, Redux, Tailwind CSS, Nest.js, MongoDB, and JWT Token to
+              optimize performance and responsiveness.
             </p>
           </div>
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Consultant</h4>
-                <h5>Genpact Headstrong </h5>
+                <h4>SDE Intern</h4>
+                <h5>Code Inbound · New Delhi</h5>
               </div>
-              <h3>2016–17</h3>
+              <h3>2022</h3>
             </div>
             <p>
-              Sep 2016 – Nov 2017. Developed and maintained WCF services consumed
-              by the UI; deployment support across environments; NUnit tests and
-              coverage; bug fixes from QA and users; database work.
-            </p>
-          </div>
-          <div className="career-info-box">
-            <div className="career-info-in">
-              <div className="career-role">
-                <h4>Sf Engineer</h4>
-                <h5>Infogain</h5>
-              </div>
-              <h3>2013-16</h3>
-            </div>
-            <p>
-              Software engineering across enterprise projects, contributing to
-              design, development, and delivery of business applications.
+              June 2022 – Oct 2022. Worked on a network monitoring system
+              dashboard built in collaboration with Meridian. Contributed to
+              frontend development using React.js, Redux, and Tailwind CSS,
+              building real-time data visualizations and responsive UI
+              components.
             </p>
           </div>
         </div>

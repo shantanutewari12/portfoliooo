@@ -2,7 +2,6 @@
 
 :root {
   font-family: "Geist", sans-serif;
-
   font-optical-sizing: auto;
   font-style: normal;
   line-height: 1.5;
@@ -10,7 +9,6 @@
   color-scheme: light dark;
   color: #eae5ec;
   background-color: var(--backgroundColor);
-
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -24,12 +22,7 @@
   --vh: 100svh;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+h1, h2, h3, h4, h5, h6 {
   font-family: "Geist", sans-serif;
 }
 
@@ -124,14 +117,51 @@ body {
   text-transform: uppercase;
 }
 
-@media screen and (min-width: 768px) {
-  body {
-    --cWidth: 94%;
+/* Canvas ko explicit height deni padegi mobile pe */
+.techstack canvas,
+.techstack .tech-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+}
+
+@media screen and (max-width: 767px) {
+  .techstack {
+    height: 70vh;
+    min-height: 400px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    overflow: visible;
+  }
+  .techstack h2 {
+    font-size: 26px;
+    top: 20px;
+    position: relative;
+    margin-bottom: 10px;
+  }
+  .techstack canvas,
+  .techstack .tech-canvas {
+    position: relative !important;
+    height: calc(70vh - 60px) !important;
+    min-height: 340px !important;
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+  .techstack {
+    height: 60vh;
+    min-height: 450px;
+  }
+  .techstack h2 {
+    font-size: 40px;
+    top: 60px;
   }
 }
 
 @media screen and (max-width: 900px) {
   .techstack h2 {
-    font-size: 40px;
+    font-size: 36px;
   }
 }

@@ -22,7 +22,6 @@
   font-weight: 400;
   color: var(--accentColor);
 }
-
 .about-me p {
   font-size: 33px;
   font-weight: 600;
@@ -30,21 +29,33 @@
   letter-spacing: 1px;
 }
 
-@media only screen and (min-width: 600px) {
+@media only screen and (max-width: 599px) {
+  .about-me p {
+    font-size: 18px;
+    line-height: 24px;
+  }
+  .about-me h3 {
+    font-size: 14px;
+    letter-spacing: 4px;
+  }
+  .about-me {
+    padding: 30px 0px;
+  }
+}
+
+@media only screen and (min-width: 600px) and (max-width: 1024px) {
+  .about-me p {
+    font-size: 24px;
+    line-height: 30px;
+  }
+  .about-me h3 {
+    font-size: 18px;
+  }
   .about-section {
     justify-content: center;
   }
 }
-@media only screen and (min-width: 768px) {
-  .about-me {
-    width: 500px;
-    max-width: calc(100% - 70px);
-    transform: translateY(0%);
-  }
-  .about-section {
-    opacity: 1;
-  }
-}
+
 @media only screen and (min-width: 1025px) {
   .about-section {
     width: var(--cWidth);
@@ -56,13 +67,15 @@
   }
   .about-me {
     padding: 0px;
-    width: 50%;
+    width: 42%;
+    max-width: 600px;
   }
   .about-me p {
     font-size: 1.9vw;
     line-height: 2.3vw;
   }
 }
+
 @media only screen and (min-width: 1950px) {
   .about-me p {
     font-size: 2.5rem;

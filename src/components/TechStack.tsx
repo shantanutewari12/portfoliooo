@@ -10,6 +10,7 @@ import {
   CylinderCollider,
   RapierRigidBody,
 } from "@react-three/rapier";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const textureLoader = new THREE.TextureLoader();
 const imageUrls = [
@@ -60,7 +61,6 @@ function SphereGeo({
           -50 * delta * scale,
         ),
       );
-
     api.current?.applyImpulse(impulse, true);
   });
 
@@ -125,7 +125,8 @@ function Pointer({ vec = new THREE.Vector3(), isActive }: PointerProps) {
 }
 
 const TechStack = () => {
-  const [isActive, setIsActive] = useState(false);
+  const isMobileRef = useRef(window.innerWidth <= 1024);
+  const [isActive, setIsActive] = useState(isMobileRef.current);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -135,21 +136,28 @@ const TechStack = () => {
       setIsActive(threshold < window.innerHeight * 0.8);
     };
 
+    // Mobile pe seedha active hai, scroll tracking ki zaroorat nahi
+    if (isMobileRef.current) return;
+
+    handleScroll();
+
+    const timeout = setTimeout(() => {
+      ScrollTrigger.addEventListener("scrollStart", handleScroll);
+      ScrollTrigger.addEventListener("scrollEnd", handleScroll);
+    }, 500);
+
     document.querySelectorAll(".header a").forEach((elem) => {
       const element = elem as HTMLAnchorElement;
       element.addEventListener("click", () => {
-        const interval = setInterval(() => {
-          handleScroll();
-        }, 10);
-        setTimeout(() => {
-          clearInterval(interval);
-        }, 1000);
+        const interval = setInterval(handleScroll, 10);
+        setTimeout(() => clearInterval(interval), 1000);
       });
     });
 
-    window.addEventListener("scroll", handleScroll);
     return () => {
-      window.removeEventListener("scroll", handleScroll);
+      clearTimeout(timeout);
+      ScrollTrigger.removeEventListener("scrollStart", handleScroll);
+      ScrollTrigger.removeEventListener("scrollEnd", handleScroll);
     };
   }, []);
 
@@ -170,7 +178,7 @@ const TechStack = () => {
 
   return (
     <div className="techstack">
-      <h2> My Techstack</h2>
+      <h2>My Techstack</h2>
       <Canvas
         shadows
         gl={{ alpha: true, stencil: false, depth: false, antialias: false }}

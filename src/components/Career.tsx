@@ -38,11 +38,11 @@ const Career = () => {
               <h3>2022–24</h3>
             </div>
             <p>
-              Oct 2022 – Sept 2024. Developed proof of concepts integrating
-              complex APIs with ReactJS and Next.js. Built frontend for an Admin
-              Dashboard focused on usability and task management. Worked with
-              React, Redux, Tailwind CSS, Nest.js, MongoDB, and JWT Token to
-              optimize performance and responsiveness.
+              Oct 2022 – Oct 2024 (2 yrs). Developed proof of concepts
+              integrating complex APIs with ReactJS and Next.js. Built frontend
+              for an Admin Dashboard focused on usability and task management.
+              Worked with React, Redux, Tailwind CSS, Nest.js, MongoDB, and JWT
+              Token to optimize performance and responsiveness.
             </p>
           </div>
           <div className="career-info-box">
@@ -54,9 +54,9 @@ const Career = () => {
               <h3>2022</h3>
             </div>
             <p>
-              June 2022 – Oct 2022. Worked on a network monitoring system
-              dashboard built in collaboration with Meridian. Contributed to
-              frontend development using React.js, Redux, and Tailwind CSS,
+              Jun 2022 – Oct 2022 (5 months). Worked on a network monitoring
+              system dashboard built in collaboration with Meridian. Contributed
+              to frontend development using React.js, Redux, and Tailwind CSS,
               building real-time data visualizations and responsive UI
               components.
             </p>

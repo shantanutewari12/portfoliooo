@@ -46,7 +46,7 @@ main {
 
 .main-active {
   opacity: 0;
-  animation: fadeIn 1s 1;
+  animation: fadeIn 0.3s 1;
   animation-fill-mode: forwards;
 }
 
@@ -165,3 +165,27 @@ body {
     font-size: 36px;
   }
 }
+
+/* ── Performance: GPU compositing hints ── */
+.loading-screen,
+.loading-wrap,
+.loading-clicked {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.character-model {
+  contain: paint;
+}
+
+.landing-circle1,
+.landing-circle2,
+.career-dot {
+  will-change: transform;
+}
+
+/* Smoother font rendering across all text */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

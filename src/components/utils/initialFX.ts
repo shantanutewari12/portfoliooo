@@ -8,8 +8,8 @@ export function initialFX() {
   document.getElementsByTagName("main")[0].classList.add("main-active");
   gsap.to("body", {
     backgroundColor: "#0a0e17",
-    duration: 0.5,
-    delay: 1,
+    duration: 0.3,
+    delay: 0,
   });
 
   var landingText = new SplitText(
@@ -21,15 +21,15 @@ export function initialFX() {
   );
   gsap.fromTo(
     landingText.chars,
-    { opacity: 0, y: 80, filter: "blur(5px)" },
+    { opacity: 0, y: 40, filter: "blur(4px)" },
     {
       opacity: 1,
-      duration: 1.2,
+      duration: 0.7,
       filter: "blur(0px)",
-      ease: "power3.inOut",
+      ease: "power3.out",
       y: 0,
-      stagger: 0.025,
-      delay: 0.3,
+      stagger: 0.015,
+      delay: 0,
     }
   );
 
@@ -38,27 +38,27 @@ export function initialFX() {
   var landingText2 = new SplitText(".landing-h2-info", TextProps);
   gsap.fromTo(
     landingText2.chars,
-    { opacity: 0, y: 80, filter: "blur(5px)" },
+    { opacity: 0, y: 40, filter: "blur(4px)" },
     {
       opacity: 1,
-      duration: 1.2,
+      duration: 0.7,
       filter: "blur(0px)",
-      ease: "power3.inOut",
+      ease: "power3.out",
       y: 0,
-      stagger: 0.025,
-      delay: 0.3,
+      stagger: 0.015,
+      delay: 0,
     }
   );
 
   gsap.fromTo(
     ".landing-info-h2",
-    { opacity: 0, y: 30 },
+    { opacity: 0, y: 20 },
     {
       opacity: 1,
-      duration: 1.2,
-      ease: "power1.inOut",
+      duration: 0.7,
+      ease: "power2.out",
       y: 0,
-      delay: 0.8,
+      delay: 0.15,
     }
   );
   gsap.fromTo(
@@ -66,9 +66,9 @@ export function initialFX() {
     { opacity: 0 },
     {
       opacity: 1,
-      duration: 1.2,
-      ease: "power1.inOut",
-      delay: 0.1,
+      duration: 0.5,
+      ease: "power1.out",
+      delay: 0,
     }
   );
 

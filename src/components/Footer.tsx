@@ -3,45 +3,33 @@ import { useRef, useState, useEffect } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { MeshDistortMaterial } from "@react-three/drei";
 import { MdArrowUpward } from "react-icons/md";
+import Marquee from "react-fast-marquee";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { smoother } from "./Navbar";
 import "./styles/Footer.css";
 
-function FloatingShape({ geometry, position, speed, rotationSpeed, color }: any) {
+/* ─── 3D SCENE ─── */
+function FloatingOrb({ position, color, speed, size }: any) {
   const meshRef = useRef<THREE.Mesh>(null);
-  const [hovered, setHovered] = useState(false);
-  const targetScale = hovered ? 1.25 : 1;
-  const currentScale = useRef(1);
-
   useFrame((state, delta) => {
     if (!meshRef.current) return;
-
-    currentScale.current = THREE.MathUtils.lerp(currentScale.current, targetScale, 0.1);
-    meshRef.current.scale.setScalar(currentScale.current);
-
-    meshRef.current.rotation.x += rotationSpeed[0] * delta;
-    meshRef.current.rotation.y += rotationSpeed[1] * delta;
-    meshRef.current.rotation.z += rotationSpeed[2] * delta;
-
+    meshRef.current.rotation.x += 0.08 * delta;
+    meshRef.current.rotation.y += 0.12 * delta;
     meshRef.current.position.y =
-      position[1] + Math.sin(state.clock.getElapsedTime() * speed + position[0]) * 0.15;
+      position[1] + Math.sin(state.clock.getElapsedTime() * speed) * 0.3;
   });
-
   return (
-    <mesh
-      ref={meshRef}
-      position={position}
-      onPointerOver={() => setHovered(true)}
-      onPointerOut={() => setHovered(false)}
-    >
-      {geometry}
+    <mesh ref={meshRef} position={position}>
+      <icosahedronGeometry args={[size, 1]} />
       <MeshDistortMaterial
         color={color}
-        clearcoat={0.9}
-        clearcoatRoughness={0.15}
-        metalness={0.9}
-        roughness={0.1}
-        distort={0.25}
-        speed={1.5}
+        clearcoat={1}
+        clearcoatRoughness={0.05}
+        metalness={1}
+        roughness={0}
+        distort={0.35}
+        speed={2.5}
       />
     </mesh>
   );
@@ -49,194 +37,150 @@ function FloatingShape({ geometry, position, speed, rotationSpeed, color }: any)
 
 function Scene({ mouse }: { mouse: React.MutableRefObject<{ x: number; y: number }> }) {
   const groupRef = useRef<THREE.Group>(null);
-
   useFrame(() => {
     if (!groupRef.current) return;
     groupRef.current.rotation.x = THREE.MathUtils.lerp(
-      groupRef.current.rotation.x,
-      mouse.current.y * 0.15,
-      0.05
+      groupRef.current.rotation.x, mouse.current.y * 0.12, 0.03
     );
     groupRef.current.rotation.y = THREE.MathUtils.lerp(
-      groupRef.current.rotation.y,
-      mouse.current.x * 0.15,
-      0.05
+      groupRef.current.rotation.y, mouse.current.x * 0.12, 0.03
     );
   });
-
   return (
     <group ref={groupRef}>
-      <FloatingShape
-        geometry={<torusGeometry args={[0.5, 0.18, 16, 48]} />}
-        position={[-2.2, 0.3, 0]}
-        speed={1}
-        rotationSpeed={[0.15, 0.25, 0.1]}
-        color="#5eead4"
-      />
-      <FloatingShape
-        geometry={<icosahedronGeometry args={[0.6, 0]} />}
-        position={[2.2, -0.3, 0]}
-        speed={1.2}
-        rotationSpeed={[0.2, 0.1, 0.15]}
-        color="#a5f3fc"
-      />
-      <FloatingShape
-        geometry={<octahedronGeometry args={[0.45, 0]} />}
-        position={[0, 0.8, -0.8]}
-        speed={0.8}
-        rotationSpeed={[0.1, 0.15, 0.3]}
-        color="#22d3ee"
-      />
+      <FloatingOrb position={[-4, 0, -2]} color="#5eead4" speed={0.7} size={1.1} />
+      <FloatingOrb position={[4, 0.5, -2]} color="#a5f3fc" speed={1.0} size={0.8} />
+      <FloatingOrb position={[0, -0.5, -3]} color="#0d9488" speed={0.85} size={1.4} />
     </group>
   );
 }
 
+/* ─── MARQUEE ITEMS ─── */
+const marqueeItems = [
+  "Full Stack Developer",
+  "Open to Work",
+  "4 Years Experience",
+  "React",
+  "Node.js",
+  "Three.js",
+  "UI · UX",
+  "Based in India",
+];
+
+const socials = [
+  { label: "GitHub", href: "https://github.com/shantanutewari12" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/shantanutiwari12/" },
+  { label: "Instagram", href: "https://www.instagram.com/shantanutiwari08/" },
+];
+
+/* ─── FOOTER ─── */
 const Footer = () => {
   const [isInView, setIsInView] = useState(false);
   const footerRef = useRef<HTMLDivElement>(null);
   const mouse = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        const visible = entry.isIntersecting;
-        setIsInView(visible);
-        // Hide fixed resume/social sidebar while footer is visible
-        if (visible) {
-          document.body.classList.add("footer-in-view");
-        } else {
-          document.body.classList.remove("footer-in-view");
-        }
+    gsap.registerPlugin(ScrollTrigger);
+
+    const trigger = ScrollTrigger.create({
+      trigger: footerRef.current,
+      start: "top bottom",
+      end: "bottom top",
+      onToggle: (self) => {
+        setIsInView(self.isActive);
+        document.body.classList.toggle("footer-in-view", self.isActive);
       },
-      { threshold: 0.05 }
-    );
+    });
 
-    const current = footerRef.current;
-    if (current) observer.observe(current);
-
-    const handleMouseMove = (e: MouseEvent) => {
+    const onMouseMove = (e: MouseEvent) => {
       mouse.current.x = (e.clientX / window.innerWidth) * 2 - 1;
       mouse.current.y = -(e.clientY / window.innerHeight) * 2 + 1;
     };
-
-    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", onMouseMove);
 
     return () => {
-      if (current) observer.unobserve(current);
-      window.removeEventListener("mousemove", handleMouseMove);
+      trigger.kill();
+      window.removeEventListener("mousemove", onMouseMove);
       document.body.classList.remove("footer-in-view");
     };
   }, []);
 
   const handleBackToTop = (e: React.MouseEvent) => {
     e.preventDefault();
-    if (smoother) {
-      smoother.scrollTo(0, true);
-    } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    if (smoother) smoother.scrollTo(0, true);
+    else window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const currentYear = new Date().getFullYear();
 
   return (
     <footer className="footer-section" ref={footerRef} id="footer">
-      <div className="footer-bg-canvas">
+
+      {/* 3D canvas — full background */}
+      <div className="footer-canvas-wrap">
         {isInView && (
-          <Canvas
-            dpr={[1, 1.5]}
-            gl={{ alpha: true, antialias: true }}
-            camera={{ position: [0, 0, 4.5], fov: 45 }}
-          >
-            <ambientLight intensity={1.5} />
-            <directionalLight position={[2, 4, 3]} intensity={2.5} />
-            <pointLight position={[-3, -3, -2]} intensity={1.5} color="#5eead4" />
+          <Canvas dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}
+            camera={{ position: [0, 0, 6], fov: 40 }}>
+            <ambientLight intensity={0.8} />
+            <directionalLight position={[4, 6, 4]} intensity={2} />
+            <pointLight position={[-5, -3, -2]} intensity={3} color="#5eead4" />
             <Scene mouse={mouse} />
           </Canvas>
         )}
       </div>
 
-      <div className="footer-container">
-        <div className="footer-top">
-          <div className="footer-brand">
-            <h2 className="footer-logo-text">SHANTANU TIWARI</h2>
-            <p className="footer-tagline">
-              Crafting immersive digital experiences through clean code and modern 3D designs.
-            </p>
-          </div>
+      {/* Noise overlay for texture */}
+      <div className="footer-noise" />
 
-          <div className="footer-links-grid">
-            <div className="footer-nav-col">
-              <h4>Navigation</h4>
-              <ul>
-                <li>
-                  <a
-                    href="#about"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      if (smoother) smoother.scrollTo("#about", true, "top top");
-                    }}
-                  >
-                    About
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#career"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      if (smoother) smoother.scrollTo("#career", true, "top top");
-                    }}
-                  >
-                    Work
-                  </a>
-                </li>
-              </ul>
-            </div>
+      <div className="footer-inner">
 
-            <div className="footer-nav-col">
-              <h4>Social</h4>
-              <ul>
-                <li>
-                  <a href="https://github.com/shantanutewari12" target="_blank" rel="noreferrer">
-                    GitHub
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.linkedin.com/in/shantanutiwari12/"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    LinkedIn
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.instagram.com/shantanutiwari08/"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Instagram
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
+        {/* ── Big CTA block ── */}
+        <div className="footer-cta-block">
+          <span className="footer-status-dot" />
+          <span className="footer-status-label">Available for opportunities</span>
+          <h2 className="footer-big-cta">
+            Got an idea?<br />
+            <a
+              href="mailto:shantanitiwari12@gmail.com"
+              className="footer-email-link"
+              data-cursor="disable"
+            >
+              Let's talk.
+            </a>
+          </h2>
         </div>
 
-        <div className="footer-divider" />
+        {/* ── Infinite marquee ── */}
+        <div className="footer-marquee-wrap">
+          <Marquee speed={40} gradient={false} pauseOnHover>
+            {marqueeItems.map((item, i) => (
+              <span key={i} className="footer-marquee-item">
+                {item}
+                <span className="footer-marquee-sep">✦</span>
+              </span>
+            ))}
+          </Marquee>
+        </div>
 
+        {/* ── Bottom bar ── */}
         <div className="footer-bottom">
-          <div className="footer-copy">
-            &copy; {currentYear} &middot; Designed &amp; Developed with 💙 by Shantanu Tiwari. All
-            rights reserved.
+          <span className="footer-copy">© {currentYear}</span>
+
+          <div className="footer-socials">
+            {socials.map((s) => (
+              <a key={s.label} href={s.href} target="_blank" rel="noreferrer"
+                className="footer-social-link" data-cursor="disable">
+                {s.label}
+              </a>
+            ))}
           </div>
-          <button className="back-to-top-btn" onClick={handleBackToTop} aria-label="Back to Top">
-            <span>Back to Top</span>
+
+          <button className="footer-top-btn" onClick={handleBackToTop}
+            aria-label="Back to Top">
             <MdArrowUpward />
           </button>
         </div>
+
       </div>
     </footer>
   );

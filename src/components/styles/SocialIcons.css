@@ -101,3 +101,15 @@ div.resume-button span {
     margin-top: -1.5px;
   }
 }
+
+/* Hide only the resume button when footer is visible (prevents overlap with back-to-top) */
+body.footer-in-view .resume-button {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.resume-button {
+  transition: opacity 0.4s ease;
+}
+
